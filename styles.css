@@ -169,6 +169,21 @@ canvas {
   background: rgba(17, 24, 39, 0.86);
   border-radius: 1rem;
   padding: 0.95rem;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.suggestion-card.completed {
+  opacity: 0.65;
+  filter: grayscale(0.2);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.suggestion-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
 }
 
 .suggestion-card h3 {
@@ -176,14 +191,66 @@ canvas {
   margin-bottom: 0.35rem;
 }
 
+.suggestion-card.completed h3 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
 .suggestion-card p {
   color: var(--muted);
   margin-bottom: 0.7rem;
 }
 
+.suggestion-card.completed p {
+  color: #8392a7;
+}
+
+.task-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-check input {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.3rem;
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+}
+
+.task-check input:checked {
+  background: var(--good);
+  border-color: var(--good);
+}
+
+.task-check input:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
 .suggestion-card button {
   background: rgba(56, 189, 248, 0.16);
   color: white;
+}
+
+.suggestion-card.completed button {
+  opacity: 0.75;
 }
 
 .summary-list {
