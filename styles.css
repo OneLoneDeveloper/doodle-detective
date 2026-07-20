@@ -74,15 +74,6 @@ h1 {
   max-width: 620px;
 }
 
-.pill {
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.26);
-  color: var(--accent);
-  border-radius: 999px;
-  padding: 0.7rem 1rem;
-  white-space: nowrap;
-}
-
 .workspace {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -170,7 +161,7 @@ canvas {
 .suggestions {
   display: grid;
   gap: 0.8rem;
-  margin-bottom: 1rem;
+  margin-top: 1rem;
 }
 
 .suggestion-card {
