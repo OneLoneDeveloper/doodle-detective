@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doodle Detective</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Static ML demo</p>
+          <h1>Doodle Detective</h1>
+          <p class="subtitle">
+            Draw shapes, teach the AI what they mean, and watch it guess what
+            you drew.
+          </p>
+        </div>
+        <div class="pill">Works on GitHub Pages</div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel drawing-panel">
+          <div class="panel-header">
+            <h2>Draw a shape</h2>
+            <p>Use your mouse or finger. Then train or predict.</p>
+          </div>
+
+          <canvas id="drawingCanvas" width="420" height="420"></canvas>
+
+          <div class="button-row">
+            <button id="clearBtn" class="secondary">Clear</button>
+            <button id="predictBtn">Predict</button>
+            <button id="resetBtn" class="secondary">Reset AI</button>
+          </div>
+
+          <div class="train-grid">
+            <button class="train-btn" data-label="circle">Train Circle</button>
+            <button class="train-btn" data-label="square">Train Square</button>
+            <button class="train-btn" data-label="triangle">Train Triangle</button>
+            <button class="train-btn" data-label="rounded square">Train Rounded Square</button>
+          </div>
+
+          <div class="status-card">
+            <h3>Live status</h3>
+            <p id="statusText">Draw a shape and teach the AI with a label.</p>
+          </div>
+        </div>
+
+        <div class="panel info-panel">
+          <div class="panel-header">
+            <h2>Challenges</h2>
+            <p>Try one of these prompts to teach the model.</p>
+          </div>
+
+          <div id="suggestions" class="suggestions"></div>
+
+          <div class="summary-card">
+            <h3>Training memory</h3>
+            <div id="summaryList" class="summary-list"></div>
+            <div class="prediction-card">
+              <h3>Prediction</h3>
+              <p id="predictionText">No prediction yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
